@@ -1,0 +1,12 @@
+CREATE TABLE pieces (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  game_id INT UNSIGNED NOT NULL,
+  owner_id INT UNSIGNED NOT NULL,
+  type ENUM('vampire', 'werewolf', 'ghost') NOT NULL,
+  board_row TINYINT UNSIGNED NOT NULL,
+  board_col TINYINT UNSIGNED NOT NULL,
+  can_move BOOLEAN NOT NULL DEFAULT FALSE,
+  is_removed BOOLEAN NOT NULL DEFAULT FALSE,
+  FOREIGN KEY (game_id) REFERENCES games (id) ON DELETE CASCADE,
+  FOREIGN KEY (owner_id) REFERENCES users (id)
+);
