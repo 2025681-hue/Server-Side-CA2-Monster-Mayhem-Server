@@ -3,6 +3,7 @@ const pool = require('../src/db');
 
 // Tables that reference others come first, so the foreign keys allow the drop.
 const statements = [
+  'DROP TABLE IF EXISTS sessions',
   'DROP TABLE IF EXISTS statistics',
   'DROP TABLE IF EXISTS moves',
   'DROP TABLE IF EXISTS pieces',
