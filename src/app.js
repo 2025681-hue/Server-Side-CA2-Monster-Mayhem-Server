@@ -5,6 +5,7 @@ const pool = require('./db');
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
 const gameRoutes = require('./routes/games');
+const moveRoutes = require('./routes/moves');
 
 // db.js has already loaded the .env file at this point.
 if (!process.env.SESSION_SECRET) {
@@ -48,6 +49,7 @@ app.use(session({
 app.use(authRoutes);
 app.use(userRoutes);
 app.use(gameRoutes);
+app.use(moveRoutes);
 
 // Express sends every thrown error and rejected promise here.
 app.use((error, req, res, next) => {

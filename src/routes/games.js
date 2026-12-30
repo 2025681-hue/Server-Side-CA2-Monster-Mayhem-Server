@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 const express = require('express');
 const pool = require('../db');
+const { shuffle } = require('../game/rules');
 const { requireLogin } = require('../middleware/auth');
 const { withTransaction } = require('../transaction');
 
@@ -37,19 +38,9 @@ async function addPlayer(connection, gameId, userId, side) {
   );
 }
 
-// Fisher-Yates shuffle: every order is equally likely.
-function shuffle(items) {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = crypto.randomInt(i + 1);
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
-
 // Everyone is tied with zero monsters, so the turn order is drawn at random.
 async function startGame(connection, gameId, userIds) {
-  const turnOrder = shuffle(userIds);
+  const turnOrder = shuffle(userIds, crypto.randomInt);
   await connection.execute(
     `UPDATE games SET status = 'in_progress', round_number = 1,
      turn_order = ?, current_player_id = ? WHERE id = ?`,

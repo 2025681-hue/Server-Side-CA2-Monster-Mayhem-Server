@@ -10,7 +10,8 @@
     "dev": "node --watch src/server.js",
     "migrate": "node scripts/migrate.js",
     "seed": "node scripts/seed.js",
-    "reset": "node scripts/reset.js"
+    "reset": "node scripts/reset.js",
+    "test": "node --test test/rules.test.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
